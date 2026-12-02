@@ -1,0 +1,43 @@
+[package]
+name = "g304-hub"
+version = "0.1.0"
+edition = "2024"
+description = "Dedicated local-first Rust hub for Logitech G304 (G305) LIGHTSPEED mouse over HID++ 2.0"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+raw-window-handle = "0.6"
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+tray-icon = "0.21"
+rusqlite = { version = "0.34", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+directories = "6.0"
+thiserror = "2.0"
+clap = { version = "4.5", features = ["derive"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
